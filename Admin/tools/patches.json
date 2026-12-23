@@ -1,0 +1,27 @@
+{
+  "exe": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Feel The Snow\\FeelTheSnow.exe",
+  "image_base": "0x400000",
+  "patches": [
+    {
+      "name": "server: send player positions every step (was 3 Hz)",
+      "va": "0xd5c58f",
+      "old": "0F 82 B2 00 00 00",
+      "new": "90 90 90 90 90 90",
+      "note": "o_server_Step_0: 'jb skip_send' after |fmod(X,20)|<=1e-05 gate. NOP -> server_send_friends_position() every step (~60 Hz instead of ~3 Hz)."
+    },
+    {
+      "name": "client: friend-position lerp X 0.05 -> 0.40",
+      "va": "0xcaa6d9",
+      "old": "99 99 A9 3F",
+      "new": "99 99 D9 3F",
+      "note": "o_client_Step_0 interpolation constant (high dword of the 0.05 double). 0x3fa99999 -> 0x3fd99999 = 0.4."
+    },
+    {
+      "name": "client: friend-position lerp Y 0.05 -> 0.40",
+      "va": "0xcaabcd",
+      "old": "99 99 A9 3F",
+      "new": "99 99 D9 3F",
+      "note": "o_client_Step_0 second interpolation constant (Y component)."
+    }
+  ]
+}
